@@ -1,0 +1,24 @@
+{
+  "name": "trimleak",
+  "version": "1.0.0",
+  "description": "Is the part you cut still in your video? Finds and removes footage that trimming only hid.",
+  "type": "module",
+  "bin": {
+    "trimleak": "trimleak.mjs"
+  },
+  "files": [
+    "trimleak.mjs",
+    "src/mp4.js"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "build": "node tools/build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}

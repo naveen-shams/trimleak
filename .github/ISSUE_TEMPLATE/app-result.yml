@@ -1,0 +1,23 @@
+name: Result for a trimming app
+description: You trimmed the test clip in an app and checked the result
+title: "Result: "
+labels: [app result]
+body:
+  - type: input
+    id: app
+    attributes: { label: App and version, placeholder: "Gallery 15.1" }
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes: { label: Device and system, placeholder: "Pixel 9, Android 16" }
+    validations: { required: true }
+  - type: input
+    id: steps
+    attributes: { label: How you trimmed and saved, placeholder: "Edit, trim to 8 to 12 seconds, Save as copy" }
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes: { label: What TrimLeak said, description: Copy the red or green line and the list under the film strip. }
+    validations: { required: true }
+  - type: markdown
+    attributes: { value: "Please only attach the trimmed test clip, never a private video." }

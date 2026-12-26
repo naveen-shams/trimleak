@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src blob: data:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>TrimLeak: is the part you cut still in your video?</title>
+<meta name="description" content="Many apps hide the part you trim from a video instead of deleting it. Check your video, watch what is still inside, and save a copy without it. Nothing is uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314232b'/%3E%3Crect x='5' y='9' width='9' height='14' fill='%23ffd23f' transform='rotate(-9 9 16)'/%3E%3Crect x='18' y='9' width='9' height='14' fill='%23fff'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <a class="name" href="#start-check">TrimLeak</a>
+  <a id="source-link" hidden>Source code</a>
+</header>
+
+<main>
+  <input type="file" id="file" accept="video/*,audio/mp4,audio/x-m4a,.mp4,.m4v,.mov,.m4a,.3gp" hidden>
+  <div class="intro" id="start-check">
+    <h1>Is the part you cut still in your video?</h1>
+    <p>Many apps don’t delete what you trim. They tell players to skip it, and the hidden part goes along to everyone you send the file to. Check a video before you share it.</p>
+  </div>
+
+  <section id="start" class="bench" aria-label="Check a video">
+    <div class="film drop">
+      <button type="button" class="main" data-pick>Choose a video</button>
+      <p class="drop-hint">or drop it anywhere on this page</p>
+    </div>
+    <p class="private">Your video stays on this device. This page is blocked from using the network, and it works offline.</p>
+    <p>No trimmed video at hand? <button type="button" class="quiet" id="try-sample">Try the sample</button></p>
+  </section>
+
+  <section id="busy" class="bench" hidden aria-live="polite">
+    <div class="film drop"><p>Checking <span id="busy-name"></span></p></div>
+  </section>
+
+  <section id="problem" class="bench" hidden>
+    <div class="film drop">
+      <p id="problem-text" tabindex="-1"></p>
+      <button type="button" class="main" data-pick>Choose another video</button>
+    </div>
+  </section>
+
+  <section id="result" hidden aria-label="Result">
+    <h2 id="verdict" tabindex="-1"></h2>
+    <p id="verdict-more"></p>
+    <ul id="unsure" class="unsure-list"></ul>
+    <div id="strip" class="strip"></div>
+    <p id="file-name" class="file-name"></p>
+
+    <div id="player" hidden>
+      <h3 id="player-title"></h3>
+      <video id="player-video" controls playsinline></video>
+      <p id="player-note"></p>
+      <button type="button" class="quiet" id="player-save">Save the hidden part</button>
+    </div>
+
+    <ul id="finds" class="finds"></ul>
+
+    <div id="fix">
+      <h3>Get a clean copy</h3>
+      <div class="ways">
+        <div id="fix-lossless">
+          <button type="button" class="main">Save a clean copy</button>
+          <p id="fix-lossless-note"></p>
+        </div>
+        <div id="fix-exact">
+          <button type="button" class="main second">Save a clean copy with the exact cut</button>
+          <p>Starts and ends where you trimmed. The picture is compressed again, which takes longer and can look slightly softer.</p>
+        </div>
+      </div>
+      <p id="fix-none" hidden></p>
+      <p id="fix-status" role="status"></p>
+      <p class="aside" id="fix-without"></p>
+    </div>
+
+    <div id="also" hidden>
+      <h3>Also stored in the file</h3>
+      <ul id="also-list"></ul>
+    </div>
+    <button type="button" class="quiet" data-pick>Check another video</button>
+  </section>
+
+  <section class="how">
+    <h2>How a cut part stays in the file</h2>
+    <div class="how-body">
+      <figure aria-label="A video is stored as groups of pictures. The trim falls inside a group, so the start of that group stays in the file.">
+        <div class="groups" aria-hidden="true">
+          <i class="k"></i><i></i><i></i><i></i><i></i>
+          <i class="k stay"></i><i class="stay"></i><i class="stay"></i><i class="cut"></i><i class="on"></i>
+          <i class="k on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+        </div>
+        <figcaption><span class="dot gone"></span>Removed <span class="dot stay"></span>Hidden, still in the file <span class="dot on"></span>What people see</figcaption>
+      </figure>
+      <div>
+        <p>Video is stored in groups. Only the first picture of a group is complete. The rest just describe what changed since the picture before.</p>
+        <p>When you cut in the middle of a group, a quick trim has to keep that group’s beginning, or your first picture could not be drawn. So it leaves the beginning in the file and adds a note that says “start playing here”. Most players obey the note. Some programs ignore it and show everything.</p>
+        <p>A phone usually starts a new group about every second. In screen recordings a group can last ten seconds or more.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="own">
+    <h2>Test the app you use</h2>
+    <ol>
+      <li><button type="button" class="quiet" id="get-clip">Save the test clip</button> and open it in your trimming app. It counts the seconds out loud and on screen.</li>
+      <li>Trim it to start at about 8 seconds and end at about 12, then save.</li>
+      <li>Check the saved file here. If the hidden part shows a 5, 6 or 7, your app leaves cut footage behind.</li>
+    </ol>
+    <p>On an iPhone, save the trimmed video to Files and choose it from there. Photos may hand this page a freshly made copy instead of the file you would send.</p>
+  </section>
+
+  <section class="tested">
+    <h2>What common tools leave behind</h2>
+    <p>Each tool trimmed the test clip from 8.4 to 12.4 seconds. FFprobe then counted the pictures stored and the pictures shown. Measured on 26 December 2026.</p>
+    <div class="table"><table>
+      <thead><tr><th scope="col">Tool</th><th scope="col">Hidden in the file</th></tr></thead>
+      <tbody>
+        <tr class="bad"><th scope="row">FFmpeg 2026-08-31, <code>-ss</code> before <code>-i</code>, <code>-c copy</code></th><td>102 pictures, 3.4 seconds</td></tr>
+        <tr class="bad"><th scope="row">Mediabunny 1.66.8, a library for video editors on websites, default trim</th><td>102 pictures, 3.4 seconds</td></tr>
+        <tr><th scope="row">FFmpeg, re-encoding</th><td>Nothing</td></tr>
+        <tr><th scope="row">Windows 11 built-in video converter (MediaTranscoder)</th><td>Nothing</td></tr>
+        <tr><th scope="row">MP4Box 26.07, <code>-splitx</code></th><td>1 picture</td></tr>
+        <tr><th scope="row">LosslessCut 3.70.2, default settings, trimmed from 12.4 seconds to the end</th><td>Nothing hidden. It starts early instead, so you can see the extra part.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Phone apps have not been measured here yet, but the problem is known there too. Researchers at Korea University recovered <a href="https://doi.org/10.1007/s00530-025-01982-4">between 1 and 245 leftover pictures</a> from videos edited with Apple Photos. Google offers <a href="https://developer.android.com/reference/androidx/media3/transformer/Transformer.Builder">the same way of trimming</a> to Android apps as an option.</p>
+  </section>
+
+  <section class="limits">
+    <h2>What this check can’t tell you</h2>
+    <ul>
+      <li>It reads MP4, MOV and M4A files. It does not read MKV or WebM.</li>
+      <li>It finds footage that was cut from the timeline. It does not find things covered by a blur, a sticker or a crop.</li>
+      <li>If an app sent a newly compressed version of your video, the hidden part is usually gone. If it sent the file itself, for example by email, cloud link or “send as file”, the hidden part went with it.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>TrimLeak is free and open source under the MIT licence. Set in Atkinson Hyperlegible Next, by the Braille Institute.</p>
+</footer>
+
+<script type="text/plain" id="sample-data">/*SAMPLE*/</script>
+<script type="text/plain" id="clip-data">/*CLIP*/</script>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>
